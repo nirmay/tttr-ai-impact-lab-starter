@@ -40,7 +40,7 @@ When the build changes what the prototype does (a row added or dropped, a differ
 The TTTR skills in `.claude/skills/` were written for claude.ai projects. Use them as written, with these translations for a repo:
 
 - **"The project"** means this repo, and the team's documents live in `docs/`. Where a skill says `project_info`, `project_search`, `project_read` or `project_write`, list, search, read or write files in `docs/` instead (for example `docs/plan.md`, `docs/prototype-summary.md`). Commit after writing.
-- **The service blueprint** is the HTML file from service-blueprint-2 in `docs/`, with the MVP framed. Where `plan-generator` or `plan-readiness` asks for `mvp_service_blueprint.csv`, use that HTML blueprint and its MVP frame instead, and say so in one line. Don't stop because the CSV is missing.
+- **The service blueprint** is the HTML file from service-blueprint-2 in `docs/`, with the MVP framed. The skills read it directly; the problem statement is a file in `docs/` too.
 - **"The prototype", "the published prototype" or "the artifact"** means the code in this repo, run locally. Read the code and tests to judge what is real and what is mocked; never look for a claude.ai artifact.
 - **"In the prototype" (plan column three)** describes what the code does: real (a model call, stored data, retrieval, a connector), or mocked with the flow intact and labelled on screen.
 - **"Build notes"** means `NOTES.md`.

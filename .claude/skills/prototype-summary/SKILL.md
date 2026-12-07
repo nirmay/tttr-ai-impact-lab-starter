@@ -1,6 +1,6 @@
 ---
 name: "prototype-summary"
-description: "Judge a built prototype against plan.md and the data brief — what's really real, whether each capability needs AI, cost, risks, backlog, who maintains it — and save prototype-summary.md as the handover. Run after plan-sync."
+description: "Judge a built prototype against the problem statement, plan.md and the data brief — what's really real, whether each capability needs AI, cost, risks, backlog, who maintains it — and save prototype-summary.md as the handover. Run after plan-sync."
 ---
 
 # prototype-summary
@@ -14,7 +14,7 @@ The moment this skill is invoked, before anything else, display the card below e
 >
 > **Now there's something real to judge.** The plan was a guess and the review argued with it on paper. This is the verdict against what you actually built — and where it disagrees with the plan, I'll say so out loud.
 >
-> 1. I read your `plan.md`, your published prototype and your `data-brief.md`.
+> 1. I read your problem statement, your `plan.md`, your published prototype and your `data-brief.md`.
 > 2. I ask you two or three things only you know — how much will go through it, how many people use it a week, who looks after it.
 > 3. I write a short summary in seven parts: what it does · real vs mocked · does it need AI · cost · risks · what it would take to make it real · who maintains it.
 > 4. I save it as `prototype-summary.md` in your project.
@@ -46,7 +46,14 @@ Read them this session — never from memory, never from a description.
 | **`data-brief.md`** | project | volume (§4), sensitivity and constraints (§7), known quality issues (§6), prototype vs production (§8) |
 | **the build notes** | project, beside `plan.md`, written by `prototype-generate` | the artifact link, changes the group declined to put in the plan |
 
-Also read, if they're there: the **data readiness report** (the verdict and any Blocker), and a **previous `prototype-summary.md`** — if one exists, this is a second run; see **6. The second run**.
+Also read:
+
+- **the problem statement** — a file in the project's knowledge with "problem" in its name (`project_search` "problem statement" if the name differs). Only the project's files count — never Miro, the chat or the project instructions, never reconstructed from the pitch. Missing → say so in one line, and write section 1 without the problem line, marked *problem statement not in the project*.
+- **the service blueprint** — the HTML in the project's files that `plan.md`'s front matter names (otherwise the newest version): its *Who does it*, *Accountable* and *Needs a technical partner* marks for the MVP steps. Missing → carry on from the plan.
+- **any user research or metrics file** the group added — for volume and users before you ask in step 3. Summaries only: if it holds raw records about people, don't read them, and say so.
+- **the organisation's application doc**, if it's there — for one optional sentence in section 1.
+
+And, if they're there: the **data readiness report** (the verdict and any Blocker), and a **previous `prototype-summary.md`** — if one exists, this is a second run; see **6. The second run**.
 
 **Missing something → stop and say which.** No plan → `plan-generator`. No prototype → `prototype-generate`. No data brief → `data-brief-builder`. More than one candidate artifact → list them with their dates and ask; a handover written about the wrong prototype is the failure this whole chain exists to avoid.
 
@@ -75,7 +82,7 @@ Ignore everything cosmetic.
 
 ## 3. Ask — one round, only what the documents don't settle
 
-Section 4 is where a model happily invents figures, so **ask rather than guess.** Check the plan's scope and brief §4 first, carry over what they already say in one line (*"your brief says about 200 requests a month — still right?"*), then ask only what's missing. At most three questions, in plain words:
+Section 4 is where a model happily invents figures, so **ask rather than guess.** Check the plan's scope, brief §4 and any user research or metrics file first, carry over what they already say in one line (*"your brief says about 200 requests a month — still right?"*), then ask only what's missing. At most three questions, in plain words:
 
 1. **How much goes through it** — per week, for each row that calls a model: requests, documents, messages.
 2. **How many people use it** — per week, and roughly how many at the same moment.
@@ -92,6 +99,8 @@ Short. The whole document should fit on two pages. Plain words — someone from 
 ### 1. What it does
 One paragraph. Who uses it, what they put in, what they get back, and the one thing it does that they couldn't do before. No jargon, no tool names.
 
+Then one line: **the problem it addresses** — from the problem statement — **and the part it leaves for later.** The demo audience needs both. If the application doc is in the project, you may add one sentence: what the organisation came in wanting, and what it built.
+
 ### 2. What's real, what's mocked
 A table from step 2: capability · what the plan says · what the prototype does. Under it, one line on the data the prototype holds (sample, synthetic, anonymised, real). Where the page and the plan disagree, say which — this section is what the demo audience is told is true.
 
@@ -103,7 +112,7 @@ Per capability, one of four verdicts, each with a one-line reason grounded in wh
 | **needs a model** | reading messy text, drafting, classifying, judging between options no lookup table holds — and the prototype shows it doing that |
 | **a rule would do this better** | it calls a model, but a filter, sort, lookup or fixed check would be cheaper, faster and more reliable |
 | **already a rule** | it's page logic and should stay that way |
-| **a person, by design** | the group's `Done by human` step; a model here would cross their own line |
+| **a person, by design** | a step the blueprint's *Who does it* marks **Human**, or the check in an **AI + human check** step; a model here would cross the group's own line |
 
 **Then compare with the plan.** The plan's Technology column — after `plan-readiness` — is the paper verdict; declined review challenges are in its open questions. For every row where your verdict differs, write one sentence that names the change:
 
@@ -142,7 +151,7 @@ Also here: any **constraint the prototype breaks**, and any **mocked, unlabelled
 Column four, consolidated into one backlog: deduplicate across rows, order by what blocks the next step first, and name things — *"an SMTP account and supplier records in a maintained database"*, never *"a proper backend"*. Include the standing items a prototype can't do — reliable storage, real logins, scale, many users at once — where they apply, and any readiness *fix before you prototype* item still open.
 
 ### 7. Who maintains it
-Ask it out loud, even when the answer is uncomfortable, and write down the answer you get: a name, a role, hours a month. If the answer is *nobody*, write that — and say plainly that without one the prototype is a demo, and that it's better to know now than after the board says yes.
+Start from the blueprint's **Accountable** roles for the MVP steps and the plan's *Maintained by*: they say who answers for each step today, the first candidates for who looks after the tool. A step marked **Needs a technical partner** belongs here too: say whether that partner has been found. Then ask it out loud, even when the answer is uncomfortable, and write down the answer you get: a name, a role, hours a month. If the answer is *nobody*, write that — and say plainly that without one the prototype is a demo, and that it's better to know now than after the board says yes.
 
 ## 5. Save it
 
@@ -151,7 +160,7 @@ Ask it out loud, even when the answer is uncomfortable, and write down the answe
 ```markdown
 # Prototype summary — <group / project name>
 
-_<date> · run <1 | 2> · from plan.md (<its reviewed / updated line>), the prototype (<link>), data-brief.md. Plan level with the build: <yes | no — plan-sync declined, gaps shown in section 2>._
+_<date> · run <1 | 2> · from the problem statement (<file name>), plan.md (<its reviewed / updated line>), the prototype (<link>), data-brief.md. Plan level with the build: <yes | no — plan-sync declined, gaps shown in section 2>._
 
 ## 1. What it does
 ## 2. What's real, what's mocked
@@ -192,5 +201,6 @@ In chat, three or four lines, not the document: that it's saved; the section-3 h
 - Who maintains it gets asked and answered, even when the answer is nobody.
 - Read-only on `plan.md` and the prototype. This skill reports; the group decides.
 - Never ask to see the data.
+- The problem statement only from the project's files. Section 1 says which part of the problem the prototype addresses, and which it leaves.
 - `prototype-summary.md` goes into the project and is read back. A second run keeps the first. Not there, not done.
 - Plain words, in the plan's own language.
