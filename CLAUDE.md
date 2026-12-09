@@ -13,12 +13,31 @@ This repo is an AI prototype built by a team in the Tech To The Rescue AI Impact
 
 When the team asks what to do next, follow this order:
 
-1. **Design:** `/site-to-design-md` → `design-preview.html` (a plain HTML preview of DESIGN.md) → copy the four documents into `docs/` → `/prototype-phase-readiness`.
-2. **Plan:** `/plan-generator` → `/plan-readiness` → Superpowers brainstorming for the prototype architecture and stack, approved by the team and a mentor.
-3. **Build:** Superpowers writing-plans → subagent-driven-development; `/plan-sync` at the end of each build block.
-4. **Review:** act on the review notes → the eval → `/plan-sync` → `/prototype-summary` → make it yours.
+1. **Design:** `/site-to-design-md` → `design-preview.html` (a plain HTML preview of DESIGN.md) → copy the four documents into `docs/` → `/prototype-phase-readiness` → share the phase's outputs (below).
+2. **Plan:** `/plan-generator` → `/plan-readiness` → Superpowers brainstorming for the prototype architecture and stack, approved by the team and a mentor → share the outputs.
+3. **Build:** Superpowers writing-plans → subagent-driven-development; `/plan-sync` at the end of each build block → share the outputs.
+4. **Review:** act on the review notes → the eval → `/plan-sync` → `/prototype-summary` → make it yours → share the outputs.
 
 Start each skill in a fresh conversation (`/clear`).
+
+### Finishing a phase: share it to your Claude project
+
+A phase is done only when its outputs are in the **Files** section of the team's Claude project on claude.ai. You can't upload there from Claude Code, so prepare everything and ask a person to do the upload. When a phase's last step is done, or the team asks whether they're finished:
+
+1. Copy that phase's outputs into `handin/<phase>/` (`handin/design/`, `handin/plan/`, `handin/build/`, `handin/review/`), overwriting older copies. Keep the original files where they are.
+2. If a screenshot is needed, ask a person to take it and save it into that folder with the name given below. Don't continue until it's there.
+3. If `NOTES.md` has no Claude project yet, ask for the project's name or link and record it under **Claude project**.
+4. List the files in plain language and ask the person to upload them: in claude.ai, open the project, then **Files** (project knowledge) → **Add** → upload the files from `handin/<phase>/`. Replace older versions with the same name.
+5. Ask them to confirm it's done. Then add a line to `NOTES.md` under **Shared to the Claude project**, like `Design phase: shared on 2026-12-08`, and commit `handin/` and `NOTES.md` together.
+
+Don't call a phase complete until that line exists. If they can't upload now, say the phase stays open and remind them next time.
+
+| Phase | Files to share |
+|---|---|
+| Design | `DESIGN.md`; `design-preview.png`, a screenshot of `design-preview.html` in the browser; `phase-readiness.md`, the result of `/prototype-phase-readiness` saved from the chat |
+| Plan | `docs/plan.md` (with its "Reviewed with plan-readiness" line); the Superpowers design doc; `NOTES.md` |
+| Build | `docs/plan.md` (updated by `/plan-sync`); the Superpowers implementation plan; `main-screen.png`, a screenshot of the main screen only; `NOTES.md` with the review notes |
+| Review | `docs/prototype-summary.md`; the latest file in `eval/results/`; `README.md`; `NOTES.md` |
 
 ## The files that matter
 
@@ -29,7 +48,8 @@ Start each skill in a fresh conversation (`/clear`).
 | `docs/plan.md` | **What** the prototype does: rows, MVP, who checks what. The document the nonprofit reads | `/plan-generator` and `/plan-readiness`, plan phase |
 | Superpowers design doc | **How** it works: screens, data, AI calls, tests. The prototype architecture | Superpowers brainstorming, plan phase, approved by the team and a mentor |
 | Superpowers implementation plan | **Today's** tasks | Superpowers writing-plans, build phase |
-| `NOTES.md` | Decisions, open questions, review notes, next loop | The team |
+| `NOTES.md` | Decisions, open questions, review notes, next loop, and what was shared to the Claude project | The team |
+| `handin/` | Each phase's outputs, ready to upload to the team's Claude project | Claude, at the end of each phase |
 
 `docs/plan.md` is not the service blueprint. It is made from the blueprint and the other inputs.
 

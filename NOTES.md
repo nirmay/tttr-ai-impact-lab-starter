@@ -8,6 +8,14 @@ The team's memory between work sessions. Keep it short; commit it often.
 |---|---|
 |  |  |
 
+## Claude project
+
+- **Name or link:** _the team's Claude project on claude.ai_
+
+## Shared to the Claude project
+
+- _Design phase: shared on …_
+
 ## Decisions
 
 - _date: decision, and why_
