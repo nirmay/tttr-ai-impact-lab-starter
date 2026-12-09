@@ -42,10 +42,21 @@ The TTTR skills in `.claude/skills/` were written for claude.ai projects. Use th
 - **"The project"** means this repo, and the team's documents live in `docs/`. Where a skill says `project_info`, `project_search`, `project_read` or `project_write`, list, search, read or write files in `docs/` instead (for example `docs/plan.md`, `docs/prototype-summary.md`). Commit after writing.
 - **The service blueprint** is the HTML file from service-blueprint-2 in `docs/`, with the MVP framed. The skills read it directly; the problem statement is a file in `docs/` too.
 - **"The prototype", "the published prototype" or "the artifact"** means the code in this repo, run locally. Read the code and tests to judge what is real and what is mocked; never look for a claude.ai artifact.
-- **"In the prototype" (plan column three)** describes what the code does: real (a model call, stored data, retrieval, a connector), or mocked with the flow intact and labelled on screen.
 - **"Build notes"** means `NOTES.md`.
-- **`prototype-generate`** is not used in this track. Building and changing the prototype is Superpowers' flow (below).
 - **Where a skill says to show a card or ask questions first**, do that, in plain language.
+
+### The plan says *what*; brainstorming decides *how*
+
+In this track `docs/plan.md` describes what the prototype must do, not how it is built. The stack, screen layouts and code structure are decided afterwards in Superpowers brainstorming (the prototype architecture). When running `/plan-generator` and `/plan-readiness`:
+
+- **Technology column:** name the kind of capability (a model call, search by meaning over documents, stored data, a connector, a simple rule), not a product, framework or claude.ai feature. Keep the "lean AI, say the simpler option" rule.
+- **In the prototype column:** real or mocked, plus the data source from the readiness verdict. Ignore the skill's table of claude.ai artifact features. Judge what can be real by what a small app on a laptop can do: call a model API, store data locally, search local documents, read files. Mock, with the flow intact and labelled on screen, anything that reaches the outside world (sending email or messages, writing to other systems, payments, public sign-ups, scheduled crawling).
+- **Screens:** keep the list as the skill writes it, one line each (what the user sees and does), and no more. Brainstorming designs the actual screens.
+- **Next step:** where either skill says "next, `prototype-generate`", the next step here is Superpowers brainstorming: *"Use the brainstorming skill to design the MVP in docs/plan.md."* `prototype-generate` is not used in this track.
+
+**Brainstorming starts from plan.md.** Treat its rows, screens, constraints and data verdict as decided: don't ask the team again about anything plan.md already answers. Brainstorming decides how each row is built, the stack and the screen design. If the architecture changes what plan.md says (a row moves between real and mocked, or a screen is added or dropped), update plan.md in the same commit and add a line under its front matter: `_Updated <date> from the prototype architecture._`
+
+After the build starts, `/plan-sync` keeps plan.md in step with the code.
 
 ## How the work runs
 
