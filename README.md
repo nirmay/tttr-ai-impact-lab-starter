@@ -64,12 +64,15 @@ On Windows, run these in Git Bash or WSL.
 | `seed/` | Synthetic data, if your readiness verdict needs it |
 | `eval/` | Test cases and results (review phase) |
 | `NOTES.md` | Your team's decisions, open questions and review notes |
+| `handin/` | Each phase's outputs, gathered for you to upload to your team's Claude project |
 | `.env.example` | Copy to `.env` and add your API key. `.env` is never committed |
 | `check-setup` | Checks your laptop and the repo |
 
 There is no stack chosen for you. Your team chooses it in the plan phase, with Superpowers' brainstorming and a mentor, and records it in `CLAUDE.md`.
 
 ## The phases
+
+Each phase ends when its outputs are in the **Files** section of your team's Claude project on claude.ai. Claude gathers them into `handin/<phase>/` and tells you what to upload; you upload them and tell Claude, and it notes it in `NOTES.md`.
 
 | Phase | What you do | What it leaves in the repo |
 |---|---|---|
