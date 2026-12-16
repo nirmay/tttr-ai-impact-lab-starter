@@ -68,7 +68,7 @@ On Windows, run these in Git Bash or WSL.
 | `.env.example` | Copy to `.env` and add your API key. `.env` is never committed |
 | `check-setup` | Checks your laptop and the repo |
 
-There is no stack chosen for you. Your team chooses it in the plan phase, with Superpowers' brainstorming and a mentor, and records it in `CLAUDE.md`.
+There is no stack chosen for you. Your team chooses it in the plan phase, with Superpowers' brainstorming and a mentor, and records it in `CLAUDE.md`. The mentor is a role, not a title: any technical expert you trust, from inside or outside your organisation.
 
 ## The phases
 

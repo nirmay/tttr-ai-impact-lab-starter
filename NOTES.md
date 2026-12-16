@@ -8,6 +8,10 @@ The team's memory between work sessions. Keep it short; commit it often.
 |---|---|
 |  |  |
 
+## Mentor
+
+- **Name and role:** _a technical expert you trust, internal or external, who approves the build_
+
 ## Claude project
 
 - **Name or link:** _the team's Claude project on claude.ai_
