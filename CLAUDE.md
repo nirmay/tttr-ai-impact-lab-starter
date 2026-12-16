@@ -9,6 +9,12 @@ This repo is an AI prototype built by a team in the Tech To The Rescue AI Impact
 - When you need a decision, ask one question at a time and offer a recommendation.
 - If the team says "I don't know", record it as an open question in `NOTES.md` and carry on with a sensible default you name.
 
+### Who "the mentor" is
+
+"A mentor" in this file and in the sessions is a **role, not a title**: a technical expert the team trusts, from inside or outside their organisation. That can be a developer or IT person in the organisation, a technical volunteer or partner, someone on the team with a technical background, or a programme mentor. They need to be able to judge whether the design can be built in two build sessions on a laptop, and whether someone can support the chosen stack afterwards. Ideally it isn't the person who drove the brainstorming, but it can be.
+
+When the mentor's approval is needed and `NOTES.md` doesn't name one, ask who it is and record their name and role under **Mentor**. If the team has no one suitable, suggest they ask the programme facilitators to connect them with a programme mentor.
+
 ## The phases, in order
 
 When the team asks what to do next, follow this order:
